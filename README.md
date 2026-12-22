@@ -1,36 +1,99 @@
 # RepoMind
 
-A monorepo for small, from-scratch AI engineering projects.
+A bun + Turborepo monorepo for small, from-scratch AI engineering projects. Packages can be Python, Rust, or TypeScript. Turbo runs the same root commands for every language; each package wraps its own toolchain in `package.json` scripts.
 
-## Projects
+## Packages
 
-| Project | Path | What it is |
-| --- | --- | --- |
-| simple-embedding | [`projects/simple-embedding`](projects/simple-embedding) | Word embeddings from scratch: PPMI co-occurrence + SVD, cosine similarity, semantic search (Python, NumPy only). |
+| Package | Path | Language | What it is |
+| --- | --- | --- | --- |
+| `@repomind/simple-embedding` | [`packages/simple-embedding`](packages/simple-embedding) | Python | Word embeddings from scratch: PPMI co-occurrence + SVD, cosine similarity, semantic search (NumPy only). |
 
 ## Layout
 
 ```
 RepoMind/
-├── README.md            # this file
-└── projects/
-    └── simple-embedding/  # standalone project: own pyproject.toml, README, tests (.venv not committed)
+├── package.json         # bun workspaces + turbo scripts
+├── turbo.json
+├── apps/                # runnable apps (CLIs, UIs, servers)
+└── packages/
+    └── simple-embedding/
 ```
 
-Each project under `projects/` is self-contained: its own dependencies, tests, README and commands. There is no shared build tooling yet; add it only when a second project actually needs it.
+## Setup
 
-## Working on a project
+Requires [bun](https://bun.sh/) 1.3+ and, for Python packages, [uv](https://docs.astral.sh/uv/). Rust packages need [cargo](https://rustup.rs/).
 
 ```bash
-cd projects/simple-embedding
-uv venv
-uv pip install -e . pytest
-.venv\Scripts\python -m pytest -q          # Windows
-# .venv/bin/python -m pytest -q            # macOS / Linux
+bun install
 ```
 
-## Adding a project
+## Commands
 
-1. Create `projects/<name>/` with its own `README.md`, dependency manifest and tests.
-2. Add a row to the **Projects** table above.
-3. Commit from the `RepoMind` root so the root `.gitignore` applies (`.venv/`, `node_modules/`, caches and build output stay out of git).
+From the repo root:
+
+```bash
+bun run build
+bun run test
+bun run lint
+bun run dev
+```
+
+Run one package:
+
+```bash
+bun run test --filter=@repomind/simple-embedding
+bun run dev --filter=@repomind/simple-embedding
+```
+
+## Adding a package
+
+Create `packages/<name>/` or `apps/<name>/` with the language manifest **and** a `package.json` so Turbo can see it. Use the same script names: `build`, `test`, `lint`, `dev`. Omit a script if that task does not apply.
+
+**Python**
+
+```json
+{
+  "name": "@repomind/<name>",
+  "private": true,
+  "scripts": {
+    "build": "uv build",
+    "test": "uv run pytest -q",
+    "dev": "uv run python -m <module>",
+    "lint": "uv run python -m compileall -q src tests"
+  }
+}
+```
+
+**Rust**
+
+```json
+{
+  "name": "@repomind/<name>",
+  "private": true,
+  "scripts": {
+    "build": "cargo build",
+    "test": "cargo test",
+    "dev": "cargo run",
+    "lint": "cargo clippy --all-targets -- -D warnings"
+  }
+}
+```
+
+**TypeScript**
+
+```json
+{
+  "name": "@repomind/<name>",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "bun test",
+    "dev": "bun run src/index.ts",
+    "lint": "tsc --noEmit",
+    "check-types": "tsc --noEmit"
+  }
+}
+```
+
+Then add a row to the **Packages** table and run `bun install` from the repo root.

@@ -20,18 +20,19 @@ Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/) (or plain `pip`).
 
 Part of the [RepoMind](../../README.md) monorepo.
 
+From the RepoMind repo root, after `bun install`:
+
 ```bash
-cd projects/simple-embedding   # from the RepoMind repo root
-uv venv
-uv pip install -e . pytest
-.venv\Scripts\python -m simple_embedding   # Windows
-# .venv/bin/python -m simple_embedding     # macOS / Linux
+bun run dev --filter=@repomind/simple-embedding
+bun run test --filter=@repomind/simple-embedding
 ```
 
-Run the tests:
+Or from this package:
 
 ```bash
-.venv\Scripts\python -m pytest -q
+uv sync
+uv run python -m simple_embedding
+uv run pytest -q
 ```
 
 ## Usage

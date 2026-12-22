@@ -1,6 +1,9 @@
-# Python
+# Dependencies
+node_modules/
 .venv/
 venv/
+
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -8,12 +11,22 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 
-# Node
-node_modules/
+# Rust
+target/
+
+# Turbo
+.turbo/
 
 # Build output
 dist/
 build/
+.next/
+out/
+
+# Env
+.env
+.env.*
+!.env.example
 
 # Editors / OS
 .vscode/

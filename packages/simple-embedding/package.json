@@ -1,0 +1,11 @@
+{
+  "name": "@repomind/simple-embedding",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "uv build",
+    "dev": "uv run python -m simple_embedding",
+    "test": "uv run pytest -q",
+    "lint": "uv run python -m compileall -q src tests"
+  }
+}
