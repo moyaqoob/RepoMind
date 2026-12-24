@@ -12,6 +12,26 @@ from pathlib import Path
 
 from tree_sitter_language_pack import detect_language_from_path
 
+LANGUAGES = {
+    "python",
+    "javascript",
+    "typescript",
+    "tsx",
+    "rust",
+    "go",
+    "java",
+    "c",
+    "cpp",
+    "csharp",
+    "ruby",
+    "php",
+    "kotlin",
+    "swift",
+    "scala",
+    "lua",
+    "bash",
+}
+
 SKIP_DIRS = {
     ".git",
     ".hg",
@@ -28,6 +48,7 @@ SKIP_DIRS = {
     ".mypy_cache",
     ".pytest_cache",
     ".ruff_cache",
+    "data",
 }
 
 
@@ -39,7 +60,7 @@ def walk_repo(root: str | Path) -> list[tuple[Path, str]]:
         for name in filenames:
             path = Path(dirpath) / name
             language = detect_language_from_path(str(path))
-            if language:
+            if language in LANGUAGES:
                 found.append((path, language))
     found.sort(key=lambda item: str(item[0]).lower())
     return found

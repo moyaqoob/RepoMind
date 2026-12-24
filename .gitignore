@@ -23,6 +23,9 @@ build/
 .next/
 out/
 
+# Local indexes
+data/
+
 # Env
 .env
 .env.*
