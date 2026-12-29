@@ -21,7 +21,7 @@ def _payload(hit) -> dict:
     return payload
 
 
-def search(query: str, top_k: int = 5) -> list[dict]:
+def search(query: str, top_k: int = 50) -> list[dict]:
     vector = embed_query(query)
     qdrant = QdrantClient(path=str(DATA / "qdrant"))
     code_hits = qdrant.query_points(

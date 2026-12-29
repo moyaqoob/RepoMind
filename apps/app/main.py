@@ -29,18 +29,21 @@ def main() -> None:
 
     if command == "query":
         from query.query import search
+        from query.rerank import rerank, unload_reranker
 
-        question = " ".join(rest) or "fit embeddings"
-        for hit in search(question):
+        question = " ".join(rest) or "how does zector search"
+        hits = rerank(question, search(question, top_k=50), top_k=10)
+        unload_reranker()
+        for hit in hits:
             print(
-                f"{hit['rrf']:.4f}  {hit['symbol']:24} {hit['path']}:{hit['start_line']}-{hit['end_line']}"
+                f"{hit['rerank']:.4f}  {hit['symbol']:24} {hit['path']}:{hit['start_line']}-{hit['end_line']}"
             )
         return
 
-    from query.answer import answer
+    from query.graph import run
 
-    question = " ".join(rest) or "How does fit learn embeddings?"
-    print(answer(question))
+    question = " ".join(rest) or "How does zector search?"
+    print(run(question))
 
 
 if __name__ == "__main__":

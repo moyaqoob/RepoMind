@@ -43,6 +43,11 @@ def embed_query(query: str) -> list[float]:
     return embed_texts([query], prefix="search_query")[0]
 
 
+def unload_embed_model() -> None:
+    global _MODEL
+    _MODEL = None
+
+
 def embed_chunks(chunks: list[dict]) -> list[dict]:
     code_vectors = embed_texts([chunk["code"] for chunk in chunks])
     summary_vectors = embed_texts([chunk.get("summary", "") for chunk in chunks])
